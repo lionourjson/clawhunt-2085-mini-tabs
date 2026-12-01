@@ -65,3 +65,21 @@ test('app uses the custom tab bar and each page syncs selected state in onShow',
   });
   assert.match(fs.readFileSync(path.join(root, 'custom-tab-bar/index.wxss'), 'utf8'), /env\(safe-area-inset-bottom\)/);
 });
+
+test('relative imports point to real files, because mini programs do not resolve directory indexes', () => {
+  const skip = new Set(['node_modules', 'miniprogram_npm', 'dist', 'tests', 'scripts', '.git']);
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (skip.has(entry.name)) return [];
+    const file = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(file) : [file];
+  });
+  const files = walk(root).filter((file) => file.endsWith('.ts') && !file.endsWith('.d.ts'));
+  let checked = 0;
+  for (const file of files) {
+    for (const [, target] of fs.readFileSync(file, 'utf8').matchAll(/from '(\.[^']+)'/g)) {
+      checked += 1;
+      assert.ok(fs.existsSync(`${path.resolve(path.dirname(file), target)}.ts`), `${path.relative(root, file)}: ${target}`);
+    }
+  }
+  assert.ok(checked >= 3);
+});

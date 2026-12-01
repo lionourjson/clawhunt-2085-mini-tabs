@@ -1,4 +1,4 @@
-import { badgeStore } from '../store';
+import { badgeStore } from '../store/index';
 import { formatBadge, indexForRoute, TABS } from './model';
 
 Component({

@@ -1,4 +1,4 @@
-import { badgeStore } from './store';
+import { badgeStore } from './store/index';
 
 App({
   globalData: { badge: 0 },
