@@ -1,0 +1,6 @@
+page { min-height: 100%; background: #f5f6f8; color: #20242b; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.page-shell { box-sizing: border-box; min-height: 100vh; padding: 48rpx 36rpx 150rpx; }
+.page-kicker { color: #9299a4; font-size: 22rpx; letter-spacing: 3rpx; }
+.page-title { margin-top: 14rpx; font-size: 48rpx; font-weight: 650; }
+.page-card { display: flex; align-items: center; gap: 24rpx; margin-top: 48rpx; padding: 32rpx; border-radius: 20rpx; background: #fff; color: #596273; font-size: 28rpx; }
+.placeholder { padding: 60rpx 36rpx; color: #697386; font-size: 30rpx; text-align: center; }

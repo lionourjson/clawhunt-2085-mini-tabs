@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/resource/index",
+    "pages/event/index",
+    "pages/academy/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "会员空间",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8"
+  },
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#718096",
+    "selectedColor": "#d58b2a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "custom-tab-bar/assets/home-default.png", "selectedIconPath": "custom-tab-bar/assets/home-selected.png" },
+      { "pagePath": "pages/resource/index", "text": "商机", "iconPath": "custom-tab-bar/assets/resource-default.png", "selectedIconPath": "custom-tab-bar/assets/resource-selected.png" },
+      { "pagePath": "pages/event/index", "text": "活动", "iconPath": "custom-tab-bar/assets/event-default.png", "selectedIconPath": "custom-tab-bar/assets/event-selected.png" },
+      { "pagePath": "pages/academy/index", "text": "学院", "iconPath": "custom-tab-bar/assets/academy-default.png", "selectedIconPath": "custom-tab-bar/assets/academy-selected.png" },
+      { "pagePath": "pages/mine/index", "text": "我的", "iconPath": "custom-tab-bar/assets/mine-default.png", "selectedIconPath": "custom-tab-bar/assets/mine-selected.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

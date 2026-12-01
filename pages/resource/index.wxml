@@ -1,0 +1,1 @@
+<view class="page-shell"><view class="page-kicker">MEMBER SPACE</view><view class="page-title">{{title}}</view><view class="page-card"><t-icon name="layers" size="48rpx" color="#d58b2a"/><text>{{hint}}</text></view></view>

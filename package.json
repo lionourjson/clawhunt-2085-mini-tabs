@@ -1,0 +1,19 @@
+{
+  "name": "clawhunt-2085-member-mini-tabs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat mini program custom tab bar with local-only preview and tests",
+  "scripts": {
+    "build": "npm run icons && tsc -p tsconfig.json",
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.9.7"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.47.2",
+    "typescript": "^5.5.4"
+  }
+}

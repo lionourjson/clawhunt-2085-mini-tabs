@@ -1,0 +1,17 @@
+{
+  "description": "会员空间小程序底部导航组件",
+  "packOptions": { "ignore": [{ "type": "folder", "value": "screenshots" }, { "type": "folder", "value": "tests" }, { "type": "folder", "value": "preview" }, { "type": "folder", "value": "scripts" }, { "type": "folder", "value": "dist" }] },
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "compileHotReLoad": true,
+    "useCompilerPlugins": ["typescript"]
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.8.7",
+  "appid": "touristappid",
+  "projectname": "member-space-custom-tabs",
+  "condition": {}
+}
