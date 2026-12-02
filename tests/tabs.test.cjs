@@ -66,6 +66,24 @@ test('app uses the custom tab bar and each page syncs selected state in onShow',
   assert.match(fs.readFileSync(path.join(root, 'custom-tab-bar/index.wxss'), 'utf8'), /env\(safe-area-inset-bottom\)/);
 });
 
+test('App exposes the same badge store that the tab bar subscribes to', () => {
+  let options;
+  global.App = (value) => { options = value; };
+  try {
+    require('../dist/app.js');
+  } finally {
+    delete global.App;
+  }
+  const { badgeStore } = require('../dist/store/index.js');
+  assert.equal(options.badgeStore, badgeStore);
+  const seen = [];
+  const unsubscribe = badgeStore.subscribe((value) => seen.push(value));
+  options.badgeStore.setBadge(120);
+  options.badgeStore.setBadge(0);
+  unsubscribe();
+  assert.deepEqual(seen, [0, 120, 0]);
+});
+
 test('relative imports point to real files, because mini programs do not resolve directory indexes', () => {
   const skip = new Set(['node_modules', 'miniprogram_npm', 'dist', 'tests', 'scripts', '.git']);
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
